@@ -15,7 +15,7 @@ A **ExifTool cookbook** — metadata reading and writing from the command line. 
 
 ## Repository role and status
 
-**Status:** Active, public — seeding. Pattern passes land in follow-up work from fleet-verified setups; the tables below list what is planned, not what is already written.
+**Status:** Active, public — first pattern pass landed. The offline pattern below is runnable; live-tool passes remain planned.
 
 **What this repository is:** ExifTool patterns — see the table below.
 
@@ -29,34 +29,41 @@ Practitioners who read, compare, and clean file metadata in bulk.
 
 ## Prerequisites
 
+None of the items below are required for the offline pattern; they apply to live-tool passes.
+
 - ExifTool
 - Sample image and document files
 - Bash or PowerShell
 
-## Patterns (planned)
+## Patterns
 
-**Nothing below exists yet.**
+One offline pattern is runnable now. It uses bundled fixture data; no credentials, network calls, or upstream binaries are required.
 
-| # | Example | What it will demonstrate |
-|---|---------|--------------------------|
-| 01 | `01-read-metadata` | Reading metadata from images and documents |
-| 02 | `02-batch-ops` | Batch reads across directories with JSON output |
-| 03 | `03-write-strip` | Writing tags and stripping sensitive metadata |
-| 04 | `04-geo-tags` | GPS tags: reading coordinates from photo metadata |
+| # | Example | What it demonstrates | Status |
+|---|---------|----------------------|--------|
+| 01 | `examples/pattern.py` | Convert ExifTool GPS and date fields into an ISO-style record. | Runnable offline with bundled fixture |
+| 02+ | planned live-tool passes | Documented in the original roadmap notes | Not written |
 
 ## Repository layout
 
 ```text
 exiftool-cookbook/
-├── examples/          # pattern passes, landing in follow-up work
+├── examples/          # runnable offline pattern
+├── tests/             # stdlib unittest checks
 ├── README.md
 └── LICENSE
 ```
 
-## Roadmap
+## Verification
 
-- First pattern pass: the first two table rows
-- Second pass: the remaining rows, from fleet-verified setups
+Run from the repository root:
+
+```bash
+python examples/pattern.py
+python -m unittest discover -s tests
+```
+
+The pattern contains original MIT code only; the upstream tool keeps its own license and is not bundled here.
 
 ## Contributing
 
